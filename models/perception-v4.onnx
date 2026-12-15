@@ -1,0 +1,5 @@
+SENTINELRT PLACEHOLDER MODEL
+workload: perception
+version: v4
+This file stands in for an ONNX/TensorRT model blob. Its SHA-256 is pinned by sentinelc
+and verified on the robot before the model may run.

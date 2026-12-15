@@ -1,0 +1,92 @@
+# SentinelRT manifest: describe WHAT each workload needs in time;
+# sentinelc compiles it into HOW (QNX priorities, runmasks, supervisor config).
+robot:
+  name: warehouse-bot-01
+  target: qnx8                 # qnx8 | linux (planned: best-effort backend)
+
+models:                        # model files; SHA-256 pinned at build time, verified on the robot
+  host_dir: ../models          # relative to this manifest
+  target_dir: /tmp/sentinel/models
+
+isolation:
+  backend: runmask             # runmask (works everywhere) | aps (experimental)
+  cpus: 4                      # cores on the target (QEMU: -smp 4)
+  reserved_for_safety: [0]     # safety workloads get these cores exclusively
+
+supervisor:
+  priority: 60
+  tick_ms: 1
+  recover_ms: 2000             # healthy this long before leaving DEGRADED
+  clock_period_us: 0           # 0 = leave tick alone (QNX 8.0: ClockPeriod unsupported; libsentinel uses TIMER_PRECISE)
+  log: /tmp/sentinel/events.jsonl
+
+workloads:
+  # Owns the motors: the AI policy below can only PROPOSE velocities; the gate
+  # enforces speed, braking distance, human zones and a dead-man stop.
+  - name: safety_gate
+    criticality: safety
+    priority: 54               # above the policy on the same reserved core
+    period_ms: 10
+    deadline_ms: 10
+    wcet_ms: 0.2
+    cmd: /tmp/sentinel/bin/safety_gate
+    args: ["-v", "1.5", "-d", "3.0", "-m", "0.5", "-s", "2.0", "-S", "1.0", "-H", "0.3", "-k", "30"]
+    on_failure: safe
+    budget:
+      p99_response_ms: 2
+      max_misses: 0
+
+  - name: control_loop         # the AI policy: proposes velocities to the gate
+    criticality: safety        # safety | mission | best_effort
+    priority: 52
+    period_ms: 10
+    deadline_ms: 10
+    wcet_ms: 1.5               # used for the schedulability check
+    cmd: /tmp/sentinel/bin/control_loop
+    args: ["-w", "1000"]
+    on_failure: safe           # restart | safe | ignore
+    budget:
+      p99_response_ms: 5       # Deadline Doctor CI fails if exceeded
+      max_misses: 0
+
+  - name: perception
+    criticality: mission
+    period_ms: 33.333
+    deadline_ms: 33.333
+    wcet_ms: 14
+    cmd: /tmp/sentinel/bin/perception
+    version: v1                  # active model version at boot
+    versions:                    # what a fleet manager can roll out to this robot
+      v1: { model: perception-v1.onnx, args: ["-c", "12000", "-V", "v1"] }
+      v2: { model: perception-v2.onnx, args: ["-c", "9000", "-V", "v2"] }               # faster model
+      v3: { model: perception-v3.onnx, args: ["-c", "40000", "-V", "v3"] }              # too slow for the 33 ms deadline
+      v4: { model: perception-v4.onnx, args: ["-c", "11000", "-V", "v4", "-L", "150"] } # SIMULATED: passes shadow, regresses in production
+      v5: { model: perception-v5.onnx, args: ["-c", "9000", "-V", "v5"] }               # the scenario tampers with this file on the robot
+    on_failure: restart
+    max_restarts: 5
+    miss_policy: { window: 10, threshold: 3 }
+    budget:
+      p99_response_ms: 20
+
+# Deadline forecasting: fit a trend to each workload's response times and act
+# BEFORE the first miss (gradual slowdowns: throttling, memory growth, drift).
+forecast:
+  window_ms: 2000              # regression window
+  warn_ms: 3000                # act when a breach is predicted within 3 s
+  min_slope_ms_per_s: 0.5      # ignore flatter trends (noise)
+  action: degrade              # warn | degrade (switch to fallback before any miss)
+
+# On-robot rollout policy: a new model version runs in shadow on a spare core,
+# is promoted only at a safe point, and is rolled back if deadlines slip.
+rollout:
+  shadow_cycles: 150           # cycles a candidate must run in shadow (~5 s at 30 Hz)
+  max_miss_rate: 0.02          # shadow verdict: at most 2% deadline misses
+  # p99_budget_ms: 20          # shadow verdict: p99 limit (default: the deadline)
+  watch_cycles: 300            # cycles watched after promotion before committing
+  safe_point: control_loop     # swap only while this workload reports not-busy
+  shadow_core: 3               # spare core for candidates (not reserved for safety)
+  shadow_priority: 15
+  idle_timeout_ms: 15000       # abort if no safe point within this time
+
+  # Add best_effort workloads (telemetry, logging uploaders) here; they get the
+  # lowest priorities and the non-reserved cores.

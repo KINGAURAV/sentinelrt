@@ -1,0 +1,426 @@
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION -- 
+            TRACE_DATE:: Tue Dec  1 19:46:58 2026
+       TRACE_VER_MAJOR:: 2
+       TRACE_VER_MINOR:: 01
+   TRACE_LITTLE_ENDIAN:: TRUE
+        TRACE_ENCODING:: 16 byte events
+       TRACE_BOOT_DATE:: Tue Dec  1 19:40:00 2026
+  TRACE_CYCLES_PER_SEC:: 2303989286
+         TRACE_CPU_NUM:: 4
+         TRACE_SYSNAME:: QNX
+        TRACE_NODENAME:: sentinel
+     TRACE_SYS_RELEASE:: 8.0.0
+     TRACE_SYS_VERSION:: 2026/10/30-09:10:05EDT
+         TRACE_MACHINE:: x86pc
+  TRACE_KERNEL_VERSION:: 2.8.0
+     TRACE_SYSPAGE_LEN:: 2464
+       TRACE_FILE_NAME:: /tmp/sentinel/traces/scenario.kev
+TRACE_TRACELOGGER_ARGS:: tracelogger -s 70 -w -S 200M -f /tmp/sentinel/traces/scenario.kev
+ -- KERNEL EVENTS -- 
+t:0xe09b135ab9 CPU:00 CONTROL         :TIME               msb:0x000000e0 lsb(offset):0x9b135ab9
+t:0xe09b135ab9 CPU:00 CONTROL         :BUFFER             sequence = 1, num_events = 1011
+
+t:0xe09b135ab9 CPU:00 THREAD          :THRUNNING          pid:3616790 tid:1 priority:59 policy:2
+t:0xe09b135c3e CPU:00 SYSTEM          :SEND_IPI_64        target_cpu = 1, ipicmd = 0x000100 TRACE_START
+t:0xe09b135ccc CPU:00 SYSTEM          :SEND_IPI_64        target_cpu = 2, ipicmd = 0x000100 TRACE_START
+t:0xe09b13c33c CPU:01 CONTROL         :TIME               msb:0x000000e0 lsb(offset):0x9b13c33c
+t:0xe09b13c33c CPU:01 CONTROL         :BUFFER             sequence = 1, num_events = 1010
+
+t:0xe09b13c33c CPU:01 THREAD          :THRUNNING          pid:1 tid:6 priority:255 policy:8
+t:0xe09b13c491 CPU:00 SYSTEM          :SEND_IPI_64        target_cpu = 3, ipicmd = 0x000100 TRACE_START
+t:0xe09b13c665 CPU:01 THREAD          :THINTR             pid:1 tid:6 priority:255 policy:8
+t:0xe09b13c786 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0xe09b140c55 CPU:02 CONTROL         :TIME               msb:0x000000e0 lsb(offset):0x9b140c55
+t:0xe09b140c55 CPU:02 CONTROL         :BUFFER             sequence = 1, num_events = 1011
+
+t:0xe09b140c55 CPU:02 THREAD          :THRUNNING          pid:1 tid:7 priority:255 policy:8
+t:0xe09b140f8a CPU:02 THREAD          :THINTR             pid:1 tid:7 priority:255 policy:8
+t:0xe09b14116d CPU:02 THREAD          :THRUNNING          pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b14146d CPU:02 KER_EXIT        :MSG_SENDVNC/12    
+                   ret_val:0x0000000000000000
+                   rmsg[0]:"" (0x00000000 0x00000000 0x00000000)
+t:0xe09b14360a CPU:02 KER_CALL        :MSG_SENDVNC/12    
+                      coid:0x40000000
+                    sparts:1
+                    rparts:1
+                    msg[0]:"@" (0x00000040 0x00000000 0xfe591000)
+t:0xe09b14380f CPU:02 COMM            :SND_MESSAGE        rcvid:0x0000001b pid:1
+t:0xe09b1444d4 CPU:02 THREAD          :THREPLY            pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b14456b CPU:02 THREAD          :THRUNNING          pid:1 tid:31 priority:59 policy:2
+t:0xe09b144738 CPU:02 COMM            :REC_MESSAGE        rcvid:0x0000001b pid:1
+t:0xe09b144832 CPU:02 KER_EXIT        :MSG_RECEIVEV/14   
+                     rcvid:0x0000001b
+                   rmsg[0]:"@" (0x00000040 0x00000000 0xfe591000)
+                  info->nd:0
+               info->srcnd:0
+                 info->pid:3633176
+                 info->tid:1
+                info->chid:1
+               info->scoid:65563
+                info->coid:1073741824
+              info->msglen:72
+           info->srcmsglen:72
+           info->dstmsglen:24
+            info->priority:59
+               info->flags:4096
+            info->reserved:0
+t:0xe09b14621e CPU:01 THREAD          :THREADY            pid:1 tid:6 priority:255 policy:8
+t:0xe09b146353 CPU:01 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0xe09b146422 CPU:02 KER_CALL        :MSG_REPLYV/15     
+                     rcvid:0x0000001b
+                    sparts:1
+                    status:0x0000000000000000
+                   smsg[0]:"" (0x000a7000 0x00000000 0xfe591000)
+t:0xe09b146560 CPU:02 COMM            :REPLY_MESSAGE      tid:1 pid:3633176
+t:0xe09b146617 CPU:02 THREAD          :THREADY            pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b1466a8 CPU:02 SYSTEM          :SEND_IPI_64        target_cpu = 1, ipicmd = 0x000001 RESCHED
+t:0xe09b146741 CPU:02 KER_EXIT        :MSG_REPLYV/15      ret_val:0 empty:0x00000000
+t:0xe09b146934 CPU:02 KER_CALL        :MSG_RECEIVEV/14   
+                      chid:0x00000001
+                    rparts:1
+t:0xe09b146a7a CPU:02 THREAD          :THRECEIVE          pid:1 tid:31 priority:59 policy:2
+t:0xe09b146b02 CPU:02 THREAD          :THRUNNING          pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b146c42 CPU:02 KER_EXIT        :MSG_SENDVNC/12    
+                   ret_val:0x0000000000000000
+                   rmsg[0]:"" (0x00000000 0x00000000 0x00000000)
+t:0xe09b146eea CPU:02 KER_CALL        :MSG_SENDVNC/12    
+                      coid:0x40000000
+                    sparts:1
+                    rparts:1
+                    msg[0]:"@" (0x00000040 0x00000000 0xfe6383b0)
+t:0xe09b146f77 CPU:02 COMM            :SND_MESSAGE        rcvid:0x0000001b pid:1
+t:0xe09b147084 CPU:02 THREAD          :THREPLY            pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b1470df CPU:02 THREAD          :THRUNNING          pid:1 tid:31 priority:59 policy:2
+t:0xe09b1471d6 CPU:02 COMM            :REC_MESSAGE        rcvid:0x0000001b pid:1
+t:0xe09b14722d CPU:02 KER_EXIT        :MSG_RECEIVEV/14   
+                     rcvid:0x0000001b
+                   rmsg[0]:"@" (0x00000040 0x00000000 0xfe6383b0)
+                  info->nd:0
+               info->srcnd:0
+                 info->pid:3633176
+                 info->tid:1
+                info->chid:1
+               info->scoid:65563
+                info->coid:1073741824
+              info->msglen:72
+           info->srcmsglen:72
+           info->dstmsglen:24
+            info->priority:59
+               info->flags:4096
+            info->reserved:0
+t:0xe09b148891 CPU:01 THREAD          :THRUNNING          pid:1 tid:6 priority:255 policy:8
+t:0xe09b148a3c CPU:01 SYSTEM          :IPI_64             ipicmd = 0x000001,  RESCHED
+t:0xe09b148b76 CPU:01 THREAD          :THINTR             pid:1 tid:6 priority:255 policy:8
+t:0xe09b148cae CPU:01 THREAD          :THRUNNING          pid:1 tid:27 priority:59 policy:2
+t:0xe09b148f1d CPU:01 KER_EXIT        :MSG_REPLYV/15      ret_val:0 empty:0x00000000
+t:0xe09b14a65f CPU:03 CONTROL         :TIME               msb:0x000000e0 lsb(offset):0x9b14a65f
+t:0xe09b14a65f CPU:03 CONTROL         :BUFFER             sequence = 1, num_events = 1002
+
+t:0xe09b14a65f CPU:03 THREAD          :THRUNNING          pid:1 tid:8 priority:255 policy:8
+t:0xe09b14a91f CPU:02 KER_CALL        :MSG_REPLYV/15     
+                     rcvid:0x0000001b
+                    sparts:1
+                    status:0x0000000000000000
+                   smsg[0]:"" (0x00006000 0x00000000 0xfe638000)
+t:0xe09b14aa2b CPU:03 THREAD          :THINTR             pid:1 tid:8 priority:255 policy:8
+t:0xe09b14aa2e CPU:02 COMM            :REPLY_MESSAGE      tid:1 pid:3633176
+t:0xe09b14aabd CPU:02 THREAD          :THREADY            pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b14ab6e CPU:02 KER_EXIT        :MSG_REPLYV/15      ret_val:0 empty:0x00000000
+t:0xe09b14abf0 CPU:00 PROCESS         :PROCCREATE_NAME   
+                      ppid:0
+                       pid:1
+                      name:/proc/boot/procnto-smp-instr
+t:0xe09b14ac08 CPU:03 THREAD          :THRUNNING          pid:1 tid:4 priority:0 policy:1
+t:0xe09b14ad10 CPU:02 KER_CALL        :MSG_RECEIVEV/14   
+                      chid:0x00000001
+                    rparts:1
+t:0xe09b14ad5d CPU:00 THREAD          :THCREATE           pid:1 tid:1
+t:0xe09b14adbd CPU:02 THREAD          :THRECEIVE          pid:1 tid:31 priority:59 policy:2
+t:0xe09b14ade0 CPU:03 THREAD          :THREADY            pid:1 tid:4 priority:0 policy:1
+t:0xe09b14ae20 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:1
+                      name:idle_cpu_0
+t:0xe09b14aeb9 CPU:00 THREAD          :THREADY            pid:1 tid:1 priority:0 policy:1
+t:0xe09b14af4b CPU:01 KER_CALL        :MSG_RECEIVEV/14   
+                      chid:0x00000001
+                    rparts:1
+t:0xe09b14af6a CPU:00 THREAD          :THCREATE           pid:1 tid:2
+t:0xe09b14afc2 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:2
+                      name:idle_cpu_1
+t:0xe09b14afed CPU:00 THREAD          :THREADY            pid:1 tid:2 priority:0 policy:1
+t:0xe09b14aff3 CPU:02 THREAD          :THRUNNING          pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b14b057 CPU:00 THREAD          :THCREATE           pid:1 tid:3
+t:0xe09b14b0cf CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:3
+                      name:idle_cpu_2
+t:0xe09b14b0e0 CPU:03 THREAD          :THRUNNING          pid:1 tid:4 priority:0 policy:1
+t:0xe09b14b0fa CPU:00 THREAD          :THREADY            pid:1 tid:3 priority:0 policy:1
+t:0xe09b14b131 CPU:02 KER_EXIT        :MSG_SENDVNC/12    
+                   ret_val:0x0000000000000000
+                   rmsg[0]:"" (0x00000000 0x00000000 0x00000000)
+t:0xe09b14b162 CPU:00 THREAD          :THCREATE           pid:1 tid:4
+t:0xe09b14b1bc CPU:01 THREAD          :THRECEIVE          pid:1 tid:27 priority:59 policy:2
+t:0xe09b14b1d4 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:4
+                      name:idle_cpu_3
+t:0xe09b14b28d CPU:00 THREAD          :THCREATE           pid:1 tid:5
+t:0xe09b14b2ff CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:5
+                      name:ipi_cpu_0
+t:0xe09b14b307 CPU:02 KER_CALL        :MSG_SENDVNC/12    
+                      coid:0x40000000
+                    sparts:1
+                    rparts:1
+                    msg[0]:"@" (0x00000040 0x00000000 0xfe63e000)
+t:0xe09b14b30e CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:1
+t:0xe09b14b365 CPU:00 THREAD          :THINTR             pid:1 tid:5 priority:255 policy:8
+t:0xe09b14b3ac CPU:00 THREAD          :THCREATE           pid:1 tid:6
+t:0xe09b14b3c9 CPU:02 COMM            :SND_MESSAGE        rcvid:0x0000001b pid:1
+t:0xe09b14b41e CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:6
+                      name:ipi_cpu_1
+t:0xe09b14b48a CPU:00 THREAD          :THINTR             pid:1 tid:6 priority:255 policy:8
+t:0xe09b14b4e6 CPU:00 THREAD          :THCREATE           pid:1 tid:7
+t:0xe09b14b52d CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:7
+                      name:ipi_cpu_2
+t:0xe09b14b591 CPU:00 THREAD          :THINTR             pid:1 tid:7 priority:255 policy:8
+t:0xe09b14b5be CPU:00 THREAD          :THCREATE           pid:1 tid:8
+t:0xe09b14b5f3 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:8
+                      name:ipi_cpu_3
+t:0xe09b14b620 CPU:00 THREAD          :THINTR             pid:1 tid:8 priority:255 policy:8
+t:0xe09b14b644 CPU:02 THREAD          :THREPLY            pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b14b675 CPU:00 THREAD          :THCREATE           pid:1 tid:9
+t:0xe09b14b6d9 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:9
+                      name:clock_cpu_0
+t:0xe09b14b6db CPU:02 THREAD          :THRUNNING          pid:1 tid:27 priority:59 policy:2
+t:0xe09b14b704 CPU:00 THREAD          :THINTR             pid:1 tid:9 priority:254 policy:8
+t:0xe09b14b751 CPU:00 THREAD          :THCREATE           pid:1 tid:10
+t:0xe09b14b794 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:10
+                      name:clock_cpu_1
+t:0xe09b14b7f4 CPU:00 THREAD          :THINTR             pid:1 tid:10 priority:254 policy:8
+t:0xe09b14b821 CPU:02 COMM            :REC_MESSAGE        rcvid:0x0000001b pid:1
+t:0xe09b14b84a CPU:00 THREAD          :THCREATE           pid:1 tid:11
+t:0xe09b14b891 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:11
+                      name:clock_cpu_2
+t:0xe09b14b8f5 CPU:00 THREAD          :THINTR             pid:1 tid:11 priority:254 policy:8
+t:0xe09b14b8fd CPU:02 KER_EXIT        :MSG_RECEIVEV/14   
+                     rcvid:0x0000001b
+                   rmsg[0]:"@" (0x00000040 0x00000000 0xfe63e000)
+                  info->nd:0
+               info->srcnd:0
+                 info->pid:3633176
+                 info->tid:1
+                info->chid:1
+               info->scoid:65563
+                info->coid:1073741824
+              info->msglen:72
+           info->srcmsglen:72
+           info->dstmsglen:24
+            info->priority:59
+               info->flags:4096
+            info->reserved:0
+t:0xe09b14b946 CPU:00 THREAD          :THCREATE           pid:1 tid:12
+t:0xe09b14b994 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:12
+                      name:clock_cpu_3
+t:0xe09b14ba04 CPU:00 THREAD          :THINTR             pid:1 tid:12 priority:254 policy:8
+t:0xe09b14bae4 CPU:00 THREAD          :THCREATE           pid:1 tid:13
+t:0xe09b14bb7b CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:13
+                      name:sched_sporadic
+t:0xe09b14bc46 CPU:00 THREAD          :THNANOSLEEP        pid:1 tid:13 priority:1 policy:1
+t:0xe09b14bd2c CPU:00 THREAD          :THCREATE           pid:1 tid:14
+t:0xe09b14be33 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:14
+                      name:proc_pool_manager
+t:0xe09b14bf4a CPU:00 THREAD          :THSEND_NOTIFY      pid:1 tid:14 priority:10 policy:2
+t:0xe09b14c055 CPU:00 THREAD          :THCREATE           pid:1 tid:15
+t:0xe09b14c094 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:15
+                      name:proc_pool_thread
+t:0xe09b14c18b CPU:00 THREAD          :THRECEIVE          pid:1 tid:15 priority:10 policy:2
+t:0xe09b14c1dc CPU:00 THREAD          :THCREATE           pid:1 tid:16
+t:0xe09b14c215 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:16
+                      name:proc_pool_thread
+t:0xe09b14c25b CPU:00 THREAD          :THRECEIVE          pid:1 tid:16 priority:59 policy:2
+t:0xe09b14c33d CPU:00 THREAD          :THCREATE           pid:1 tid:17
+t:0xe09b14c376 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:17
+                      name:proc_pool_thread
+t:0xe09b14c48b CPU:00 THREAD          :THRECEIVE          pid:1 tid:17 priority:10 policy:2
+t:0xe09b14c54e CPU:00 THREAD          :THCREATE           pid:1 tid:18
+t:0xe09b14c585 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:18
+                      name:proc_pool_thread
+t:0xe09b14c69a CPU:00 THREAD          :THRECEIVE          pid:1 tid:18 priority:10 policy:2
+t:0xe09b14c78f CPU:00 THREAD          :THCREATE           pid:1 tid:19
+t:0xe09b14c7c6 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:19
+                      name:proc_pool_thread
+t:0xe09b14c8bc CPU:00 THREAD          :THRECEIVE          pid:1 tid:19 priority:10 policy:2
+t:0xe09b14c8eb CPU:00 THREAD          :THCREATE           pid:1 tid:20
+t:0xe09b14c920 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:20
+                      name:proc_pool_thread
+t:0xe09b14c94b CPU:00 THREAD          :THRECEIVE          pid:1 tid:20 priority:10 policy:2
+t:0xe09b14c9a9 CPU:00 THREAD          :THCREATE           pid:1 tid:21
+t:0xe09b14c9e0 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:21
+                      name:proc_pool_thread
+t:0xe09b14ca0a CPU:00 THREAD          :THRECEIVE          pid:1 tid:21 priority:10 policy:2
+t:0xe09b14ca39 CPU:00 THREAD          :THCREATE           pid:1 tid:22
+t:0xe09b14ca70 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:22
+                      name:proc_pool_thread
+t:0xe09b14caec CPU:00 THREAD          :THRECEIVE          pid:1 tid:22 priority:10 policy:2
+t:0xe09b14cb25 CPU:00 THREAD          :THCREATE           pid:1 tid:23
+t:0xe09b14cb5c CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:23
+                      name:proc_pool_thread
+t:0xe09b14cb85 CPU:00 THREAD          :THRECEIVE          pid:1 tid:23 priority:10 policy:2
+t:0xe09b14cbb8 CPU:00 THREAD          :THCREATE           pid:1 tid:24
+t:0xe09b14cbef CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:24
+                      name:proc_pool_thread
+t:0xe09b14cc2a CPU:00 THREAD          :THRECEIVE          pid:1 tid:24 priority:10 policy:2
+t:0xe09b14cc78 CPU:00 THREAD          :THCREATE           pid:1 tid:25
+t:0xe09b14ccaf CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:25
+                      name:proc_pool_thread
+t:0xe09b14cd0e CPU:00 THREAD          :THRECEIVE          pid:1 tid:25 priority:10 policy:2
+t:0xe09b14cd64 CPU:00 THREAD          :THCREATE           pid:1 tid:26
+t:0xe09b14cd9b CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:26
+                      name:proc_pool_thread
+t:0xe09b14cdc4 CPU:00 THREAD          :THRECEIVE          pid:1 tid:26 priority:10 policy:2
+t:0xe09b14cdf5 CPU:00 THREAD          :THCREATE           pid:1 tid:27
+t:0xe09b14ce2c CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:27
+                      name:proc_pool_thread
+t:0xe09b14ce8b CPU:00 THREAD          :THCREATE           pid:1 tid:28
+t:0xe09b14cee1 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:28
+                      name:proc_pool_thread
+t:0xe09b14cf38 CPU:00 THREAD          :THRECEIVE          pid:1 tid:28 priority:60 policy:2
+t:0xe09b14cffa CPU:00 THREAD          :THCREATE           pid:1 tid:29
+t:0xe09b14d031 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:29
+                      name:proc_pool_thread
+t:0xe09b14d06e CPU:00 THREAD          :THRECEIVE          pid:1 tid:29 priority:10 policy:2
+t:0xe09b14d0cc CPU:00 THREAD          :THCREATE           pid:1 tid:30
+t:0xe09b14df27 CPU:02 SYSTEM          :MMAP              
+                       pid:3633176
+                     vaddr:0x0000002ffe63e000
+                       len:0x0000000000006000
+                     flags:0x00080032
+                      prot:0x00000300
+                        fd:-1
+                     align:0x0000000000000000
+                    offset:0x0000000000000000
+t:0xe09b14e0f1 CPU:02 KER_CALL        :MSG_REPLYV/15     
+                     rcvid:0x0000001b
+                    sparts:1
+                    status:0x0000000000000000
+                   smsg[0]:"" (0x00006000 0x00000000 0xfe63e000)
+t:0xe09b14e223 CPU:02 COMM            :REPLY_MESSAGE      tid:1 pid:3633176
+t:0xe09b14e2ec CPU:02 THREAD          :THREADY            pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b14e36b CPU:02 SYSTEM          :SEND_IPI_64        target_cpu = 1, ipicmd = 0x000001 RESCHED
+t:0xe09b15107e CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:30
+                      name:proc_pool_thread
+t:0xe09b1510ad CPU:00 THREAD          :THRECEIVE          pid:1 tid:30 priority:59 policy:2
+t:0xe09b151119 CPU:00 THREAD          :THCREATE           pid:1 tid:31
+t:0xe09b151179 CPU:00 PROCESS         :PROCTHREAD_NAME   
+                       pid:1
+                       tid:31
+                      name:proc_pool_thread
+t:0xe09b1511e5 CPU:00 THREAD          :THRECEIVE          pid:1 tid:31 priority:59 policy:2
+t:0xe09b151378 CPU:00 SYSTEM          :IST_ATTACH        pid:1 tid:9 intr_id:0x80010000(2147549184) intr_cpu:00 flags:0x000000a8 ist_prio:254
+t:0xe09b151419 CPU:00 SYSTEM          :IST_ATTACH        pid:1 tid:10 intr_id:0x80010000(2147549184) intr_cpu:01 flags:0x000000a8 ist_prio:254
+t:0xe09b1514ba CPU:00 SYSTEM          :IST_ATTACH        pid:1 tid:11 intr_id:0x80010000(2147549184) intr_cpu:02 flags:0x000000a8 ist_prio:254
+t:0xe09b15153a CPU:00 SYSTEM          :IST_ATTACH        pid:1 tid:12 intr_id:0x80010000(2147549184) intr_cpu:03 flags:0x000000a8 ist_prio:254
+t:0xe09b151744 CPU:00 PROCESS         :PROCCREATE_NAME   
+                      ppid:249871
+                       pid:3567618
+                      name:system/bin/sshd-session
+t:0xe09b151873 CPU:00 THREAD          :THCREATE           pid:3567618 tid:1
+t:0xe09b1518d1 CPU:00 THREAD          :THSIGWAITINFO      pid:3567618 tid:1 priority:10 policy:2
+t:0xe09b151aa1 CPU:00 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:16387
+                      name:proc/boot/slogger2
+t:0xe09b151b32 CPU:00 THREAD          :THCREATE           pid:16387 tid:1
+t:0xe09b151b67 CPU:00 THREAD          :THRECEIVE          pid:16387 tid:1 priority:10 policy:2
+t:0xe09b151c5e CPU:00 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:28676
+                      name:proc/boot/pci-server
+t:0xe09b151d5c CPU:00 THREAD          :THCREATE           pid:28676 tid:1
+t:0xe09b151e59 CPU:00 THREAD          :THRECEIVE          pid:28676 tid:1 priority:10 policy:2
+t:0xe09b15213c CPU:00 THREAD          :THCREATE           pid:28676 tid:2
+t:0xe09b152251 CPU:00 THREAD          :THRECEIVE          pid:28676 tid:2 priority:10 policy:2
+t:0xe09b152366 CPU:00 THREAD          :THCREATE           pid:28676 tid:3
+t:0xe09b152448 CPU:00 THREAD          :THRECEIVE          pid:28676 tid:3 priority:10 policy:2
+t:0xe09b152518 CPU:00 THREAD          :THCREATE           pid:28676 tid:4
+t:0xe09b1525bd CPU:00 THREAD          :THRECEIVE          pid:28676 tid:4 priority:21 policy:2
+t:0xe09b152835 CPU:00 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:49157
+                      name:proc/boot/devc-ser8250
+t:0xe09b15299f CPU:00 THREAD          :THCREATE           pid:49157 tid:1
+t:0xe09b152a5f CPU:00 THREAD          :THRECEIVE          pid:49157 tid:1 priority:10 policy:2
+t:0xe09b152b39 CPU:00 THREAD          :THCREATE           pid:49157 tid:2
+t:0xe09b152c1b CPU:00 THREAD          :THINTR             pid:49157 tid:2 priority:254 policy:8
+t:0xe09b152d2e CPU:00 THREAD          :THCREATE           pid:49157 tid:3
+t:0xe09b152e43 CPU:00 THREAD          :THINTR             pid:49157 tid:3 priority:254 policy:8
+t:0xe09b152ef8 CPU:00 SYSTEM          :IST_ATTACH        pid:49157 tid:2 intr_id:0x4(4) flags:0x10000008 EVENT ist_prio:254
+t:0xe09b1530cb CPU:00 SYSTEM          :IST_ATTACH        pid:49157 tid:3 intr_id:0x3(3) flags:0x10000008 EVENT ist_prio:254
+t:0xe09b15324a CPU:00 PROCESS         :PROCCREATE_NAME   
+                      ppid:16386
+                       pid:61446
+                      name:proc/boot/fsevmgr
+t:0xe09b15dda9 CPU:00 THREAD          :THREPLY            pid:3633176 tid:1 priority:59 policy:2
+t:0xe09b15deef CPU:00 PROCESS         :PROCCREATE_NAME   
+                      ppid:3616791
+                       pid:3629081
+                      name:tmp/sentinel/bin/control_loop
+t:0xe09b15df59 CPU:00 THREAD          :THCREATE           pid:3629081 tid:1

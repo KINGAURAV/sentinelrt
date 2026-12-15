@@ -1,0 +1,1 @@
+"""SentinelRT manifest compiler."""

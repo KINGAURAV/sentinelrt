@@ -1,0 +1,20 @@
+[project]
+name = "sentinelrt-host"
+version = "0.1.0"
+description = "Host tools for SentinelRT: manifest compiler (sentinelc) and timing analyzer (deadline_doctor)"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+sentinelc = "sentinelc.__main__:main"
+deadline-doctor = "deadline_doctor.__main__:main"
+
+[tool.setuptools]
+packages = ["sentinelc", "deadline_doctor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,16 @@
+name: host-tools
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: host } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e '.[dev]'
+      - run: pytest -q
+      - name: Manifest compiles without warnings
+        run: python -m sentinelc ../manifest/warehouse-bot.yaml -o ../build --strict
+      - name: Timing budgets met on the committed real QNX 8.0 run
+        run: python -m deadline_doctor ci ../logs/nominal.jsonl --manifest ../manifest/warehouse-bot.yaml
